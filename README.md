@@ -71,3 +71,5 @@ O banco será desenvolvido utilizando **PostgreSQL** e o modelo lógico será cr
 ## 5. Objetivo
 
 Criar um banco de dados organizado para armazenar usuários, postagens e comentários de uma rede social.
+<img width="401" height="262" alt="image" src="https://github.com/user-attachments/assets/5c187460-7796-44be-bcdc-8ea53ac0386a" />
+
