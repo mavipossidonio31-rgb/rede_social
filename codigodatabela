@@ -1,71 +1,56 @@
 CREATE TABLE usuario (
-    id_usuario SERIAL PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     nome VARCHAR(100),
     email VARCHAR(100),
     senha VARCHAR(50)
 );
 
-
-
 CREATE TABLE postagem (
-    id_postagem SERIAL PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     texto VARCHAR(500),
-    id_usuario INT,
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario)
+    id_usuario INT REFERENCES usuario(id)
 );
-
-
 
 CREATE TABLE comentario (
-    id_comentario SERIAL PRIMARY KEY,
+    id SERIAL PRIMARY KEY,
     texto VARCHAR(500),
-    id_usuario INT,
-    id_postagem INT,
-    FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario),
-    FOREIGN KEY (id_postagem) REFERENCES postagem(id_postagem)
+    id_usuario INT REFERENCES usuario(id),
+    id_postagem INT REFERENCES postagem(id)
 );
 
 
-
-INSERT INTO usuario (nome, email, senha)
-VALUES
-('Maria', 'maria@gmail.com', 'maria123'),
-('Joao', 'joao@gmail.com', 'joao123'),
-('Ana', 'ana@gmail.com', 'ana123'),
-('Carlos', 'carlos@gmail.com', 'carlos123'),
-('Beatriz', 'beatriz@gmail.com', 'beatriz123');
+INSERT INTO usuario (nome, email, senha) VALUES
+('Maria', 'maria@gmail.com', '123'),
+('Joao', 'joao@gmail.com', '456'),
+('Ana', 'ana@gmail.com', '789'),
+('Carlos', 'carlos@gmail.com', '321'),
+('Beatriz', 'beatriz@gmail.com', '654');
 
 
-
-INSERT INTO postagem (texto, id_usuario)
-VALUES
-('Olá, pessoal!', 1),
-('Hoje estou muito feliz!', 2),
-('Estou aprendendo PostgreSQL!', 3),
-('Gosto muito de programar!', 4),
-('Bom dia para todos!', 5);
+INSERT INTO postagem (texto, id_usuario) VALUES
+('Olá pessoal!', 1),
+('Bom dia!', 2),
+('Estou estudando banco de dados.', 3),
+('Gosto de programar!', 4),
+('Boa tarde pessoal!', 5);
 
 
-
-INSERT INTO comentario (texto, id_usuario, id_postagem)
-VALUES
+INSERT INTO comentario (texto, id_usuario, id_postagem) VALUES
 ('Muito legal!', 2, 1),
 ('Que bom!', 3, 2),
-('Eu também estou aprendendo!', 4, 3),
+('Também estou estudando!', 4, 3),
 ('Eu também gosto!', 5, 4),
-('Bom dia!', 1, 5);
-
+('Boa tarde!', 1, 5);
 
 
 SELECT
-    usuario.id_usuario AS id,
-    usuario.nome AS nome,
-    usuario.email AS email,
-    usuario.senha AS senha,
+    usuario.id,
+    usuario.nome,
+    usuario.email,
+    usuario.senha,
     postagem.texto AS postagem,
     comentario.texto AS comentario
 FROM usuario
-INNER JOIN postagem
-    ON usuario.id_usuario = postagem.id_usuario
-INNER JOIN comentario
-    ON postagem.id_postagem = comentario.id_postagem;
+JOIN postagem ON usuario.id = postagem.id_usuario
+JOIN comentario ON postagem.id = comentario.id_postagem;
+
